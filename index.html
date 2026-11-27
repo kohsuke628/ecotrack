@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EcoTrack Campus helps students build simple, everyday sustainable habits and track personal progress locally in their browser.">
+  <title>EcoTrack Campus — Student Sustainability Checklist &amp; Guide</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="EcoTrack Campus Home">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="leaf-shape"></span>
+        </span>
+        <span class="brand-text">EcoTrack <strong>Campus</strong></span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="hamburger-bar" aria-hidden="true"></span>
+        <span class="hamburger-bar" aria-hidden="true"></span>
+        <span class="hamburger-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link is-active">Home</a></li>
+          <li><a href="#track-actions" class="nav-link">Track Actions</a></li>
+          <li><a href="#challenges" class="nav-link">Challenges</a></li>
+          <li><a href="#tips" class="nav-link">Tips</a></li>
+          <li><a href="#about-sdgs" class="nav-link">About &amp; SDGs</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. HOME SECTION -->
+    <section id="home" class="section hero-section" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <p class="eyebrow">Student Sustainability Initiative &bull; UN SDGs 11, 12 &amp; 13</p>
+            <h1 id="hero-heading">Small daily habits for a greener campus.</h1>
+            <p class="hero-lead">
+              EcoTrack Campus helps students turn everyday routines—like refilling a water bottle,
+              walking to class, and switching off empty study room lights—into consistent sustainable habits.
+              Track your own progress privately at your own pace.
+            </p>
+            <div class="hero-actions">
+              <a href="#track-actions" class="btn btn-primary" id="start-tracking-btn">Start tracking</a>
+              <a href="#about-sdgs" class="btn btn-secondary">Learn about the SDGs</a>
+            </div>
+          </div>
+
+          <!-- Pure CSS Decorative Campus Illustration -->
+          <div class="hero-visual" aria-hidden="true">
+            <div class="illustration-card">
+              <div class="illu-sky">
+                <span class="illu-sun"></span>
+                <span class="illu-cloud illu-cloud-1"></span>
+                <span class="illu-cloud illu-cloud-2"></span>
+              </div>
+              <div class="illu-badges">
+                <div class="illu-pill">
+                  <span class="pill-dot"></span>
+                  <span>Refillable bottle ready</span>
+                </div>
+                <div class="illu-pill illu-pill-offset">
+                  <span class="pill-dot"></span>
+                  <span>Walk or cycle to lecture</span>
+                </div>
+                <div class="illu-pill">
+                  <span class="pill-dot"></span>
+                  <span>Study room lights off</span>
+                </div>
+              </div>
+              <div class="illu-hills">
+                <span class="hill hill-back"></span>
+                <span class="hill hill-front"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="how-it-works" aria-label="How EcoTrack Campus works">
+          <article class="step-card">
+            <span class="step-number" aria-hidden="true">1</span>
+            <h2>Pick practical actions</h2>
+            <p>Explore 10 student-friendly habits across Waste, Transport, Energy, and Reusable Items.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number" aria-hidden="true">2</span>
+            <h2>Check off your progress</h2>
+            <p>Tick items as you complete them and watch your personal progress bar update immediately.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number" aria-hidden="true">3</span>
+            <h2>Keep your data local</h2>
+            <p>Everything saves automatically in your own browser—no accounts and nothing shared with the school.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TRACK ACTIONS SECTION -->
+    <section id="track-actions" class="section section-alt" aria-labelledby="track-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="track-heading">Track Actions</h2>
+          <p class="section-subtitle">
+            Check off the sustainable habits you have practiced today or this week. Your progress updates right away.
+          </p>
+        </div>
+
+        <div class="tracker-dashboard">
+          <div class="progress-header">
+            <div>
+              <p id="progress-label" class="progress-title">Your Personal Checklist Progress</p>
+              <p class="progress-count">
+                <strong id="completed-count">0</strong> of <strong id="total-count">10</strong> actions completed
+              </p>
+            </div>
+            <span id="progress-percent" class="percent-badge">0%</span>
+          </div>
+
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-labelledby="progress-label"
+            aria-valuenow="0"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+
+          <p id="tracker-status" class="status-banner" role="status" aria-live="polite">
+            No actions checked yet. Select any habit below to start building your streak.
+          </p>
+
+          <div class="tracker-toolbar">
+            <div class="filter-group" role="group" aria-label="Filter checklist by category">
+              <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All (10)</button>
+              <button type="button" class="filter-btn" data-filter="Waste" aria-pressed="false">Waste</button>
+              <button type="button" class="filter-btn" data-filter="Transport" aria-pressed="false">Transport</button>
+              <button type="button" class="filter-btn" data-filter="Energy" aria-pressed="false">Energy</button>
+              <button type="button" class="filter-btn" data-filter="Reusable Items" aria-pressed="false">Reusable Items</button>
+            </div>
+
+            <div class="reset-controls">
+              <button
+                type="button"
+                id="reset-trigger-btn"
+                class="btn btn-outline-danger"
+                aria-expanded="false"
+                aria-controls="reset-confirm-box"
+                disabled
+              >
+                Reset my progress
+              </button>
+            </div>
+          </div>
+
+          <div id="reset-confirm-box" class="reset-confirm" hidden>
+            <p class="reset-confirm-text">Are you sure? This will uncheck all actions saved in this browser.</p>
+            <div class="reset-confirm-actions">
+              <button type="button" id="confirm-reset-btn" class="btn btn-danger">Yes, reset progress</button>
+              <button type="button" id="cancel-reset-btn" class="btn btn-ghost">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="checklist-container" class="checklist-grid">
+          <noscript>
+            <p class="status-banner">
+              JavaScript is required to save and track your interactive checklist in this browser.
+            </p>
+          </noscript>
+        </div>
+
+        <aside class="privacy-note" aria-label="Privacy information">
+          <span class="privacy-badge">Browser-Only Storage</span>
+          <p>
+            <strong>Your privacy comes first:</strong> Your checklist selections are stored solely in this web browser
+            using <code>localStorage</code>. No account is required, and your personal progress is never uploaded or shared with the school.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. CHALLENGES SECTION -->
+    <section id="challenges" class="section" aria-labelledby="challenges-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="challenges-heading">Campus Challenges</h2>
+          <p class="section-subtitle">
+            Looking for a short-term goal? Try one of these themed student challenges alongside your personal checklist.
+          </p>
+        </div>
+
+        <div class="demo-notice" role="note">
+          <span class="demo-tag">Sample / Demo Data</span>
+          <p>
+            Participation numbers and progress meters shown below are illustrative demo data created for this student project, not live campus sign-up figures.
+          </p>
+        </div>
+
+        <div class="cards-grid cards-grid-3">
+          <article class="challenge-card">
+            <div class="challenge-meta">
+              <span class="duration-badge">Duration: 7 Days</span>
+              <span class="category-pill">Reusable Items</span>
+            </div>
+            <h3>7-Day Refill &amp; Reusables Sprint</h3>
+            <p>
+              Bring a refillable water bottle and a reusable mug or lunch container to campus every day for one full week.
+            </p>
+            <div class="challenge-meter">
+              <div class="meter-labels">
+                <span>Demo participation</span>
+                <span><strong>72%</strong> (144 / 200 sample goal)</span>
+              </div>
+              <div class="meter-track" aria-hidden="true">
+                <div class="meter-fill" style="width: 72%;"></div>
+              </div>
+              <p class="demo-caption">Illustrative demo data only</p>
+            </div>
+          </article>
+
+          <article class="challenge-card">
+            <div class="challenge-meta">
+              <span class="duration-badge">Duration: 5 School Days</span>
+              <span class="category-pill">Transport</span>
+            </div>
+            <h3>Car-Free Commute Week</h3>
+            <p>
+              Replace solo car trips with walking, cycling, public transit, or the campus shuttle for all weekday lectures.
+            </p>
+            <div class="challenge-meter">
+              <div class="meter-labels">
+                <span>Demo participation</span>
+                <span><strong>58%</strong> (87 / 150 sample goal)</span>
+              </div>
+              <div class="meter-track" aria-hidden="true">
+                <div class="meter-fill" style="width: 58%;"></div>
+              </div>
+              <p class="demo-caption">Illustrative demo data only</p>
+            </div>
+          </article>
+
+          <article class="challenge-card">
+            <div class="challenge-meta">
+              <span class="duration-badge">Duration: 2 Weeks</span>
+              <span class="category-pill">Waste &amp; Energy</span>
+            </div>
+            <h3>Low-Waste Study Sessions</h3>
+            <p>
+              Keep library and dorm study blocks paper-light with digital notes, double-sided printing, and zero single-use snack wrappers.
+            </p>
+            <div class="challenge-meter">
+              <div class="meter-labels">
+                <span>Demo participation</span>
+                <span><strong>64%</strong> (96 / 150 sample goal)</span>
+              </div>
+              <div class="meter-track" aria-hidden="true">
+                <div class="meter-fill" style="width: 64%;"></div>
+              </div>
+              <p class="demo-caption">Illustrative demo data only</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TIPS SECTION -->
+    <section id="tips" class="section section-alt" aria-labelledby="tips-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="tips-heading">Practical Sustainability Tips</h2>
+          <p class="section-subtitle">
+            Realistic, budget-friendly ways to make sustainable habits effortless during a busy semester.
+          </p>
+        </div>
+
+        <div class="cards-grid cards-grid-2">
+          <article class="tip-card">
+            <div class="tip-card-header">
+              <span class="tip-icon" aria-hidden="true">&#9851;</span>
+              <h3>Waste</h3>
+            </div>
+            <ul class="tip-list">
+              <li>Quickly rinse food containers before recycling so paper and cardboard stay clean and sortable.</li>
+              <li>Keep a lightweight fork, spoon, and cloth napkin in your bag to skip disposable café cutlery.</li>
+              <li>Locate campus e-waste drop boxes before discarding dead batteries, frayed cables, or old drives.</li>
+            </ul>
+          </article>
+
+          <article class="tip-card">
+            <div class="tip-card-header">
+              <span class="tip-icon" aria-hidden="true">&#128690;</span>
+              <h3>Transport</h3>
+            </div>
+            <ul class="tip-list">
+              <li>Scout covered bike racks and repair stations near your main lecture buildings during week one.</li>
+              <li>Save campus shuttle and local bus schedules offline on your phone for rainy days.</li>
+              <li>Leave 10 minutes earlier so walking across campus feels relaxing instead of rushed.</li>
+            </ul>
+          </article>
+
+          <article class="tip-card">
+            <div class="tip-card-header">
+              <span class="tip-icon" aria-hidden="true">&#9889;</span>
+              <h3>Energy</h3>
+            </div>
+            <ul class="tip-list">
+              <li>Plug desk lamps, monitors, and chargers into one power strip you can switch off overnight.</li>
+              <li>Use laptop sleep settings and moderate screen brightness to stretch battery life between outlets.</li>
+              <li>Be the last person out of a group study room to flip off the lights and projector.</li>
+            </ul>
+          </article>
+
+          <article class="tip-card">
+            <div class="tip-card-header">
+              <span class="tip-icon" aria-hidden="true">&#129380;</span>
+              <h3>Reusable Items</h3>
+            </div>
+            <ul class="tip-list">
+              <li>Set your filled water bottle beside your keys or backpack at night so it leaves the door with you.</li>
+              <li>Keep a compact foldable tote bag in your backpack for spontaneous grocery or bookstore stops.</li>
+              <li>Choose refillable pens or mechanical pencils instead of buying packs of disposable plastic pens.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ABOUT & SDGS SECTION -->
+    <section id="about-sdgs" class="section" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="about-heading">About &amp; UN Sustainable Development Goals</h2>
+          <p class="section-subtitle">
+            EcoTrack Campus is a student-built awareness project connecting everyday campus choices to three United Nations Sustainable Development Goals.
+          </p>
+        </div>
+
+        <div class="sdg-grid">
+          <article class="sdg-card sdg-11">
+            <span class="sdg-badge">UN SDG 11</span>
+            <h3>Sustainable Cities and Communities</h3>
+            <p>
+              University campuses function like small towns. Choosing walking, cycling, and public transit reduces local traffic congestion, supports cleaner campus air, and makes shared streets safer for everyone.
+            </p>
+          </article>
+
+          <article class="sdg-card sdg-12">
+            <span class="sdg-badge">UN SDG 12</span>
+            <h3>Responsible Consumption and Production</h3>
+            <p>
+              Carrying reusable bottles and food containers, printing only when necessary, and sorting recycling properly cut down single-use waste generated across campus dining halls and study spaces.
+            </p>
+          </article>
+
+          <article class="sdg-card sdg-13">
+            <span class="sdg-badge">UN SDG 13</span>
+            <h3>Climate Action</h3>
+            <p>
+              Turning off unused electronics and shifting toward low-emission commuting build practical climate-conscious routines that students can carry beyond graduation.
+            </p>
+          </article>
+        </div>
+
+        <!-- Demo Campus Impact Panel -->
+        <aside class="demo-impact-panel" aria-labelledby="demo-impact-heading">
+          <div class="demo-panel-top">
+            <div>
+              <span class="demo-tag">Example data &mdash; not live campus results</span>
+              <h3 id="demo-impact-heading">Sample Semester Pilot Snapshot</h3>
+            </div>
+            <p class="demo-panel-note">
+              These figures are illustrative project examples showing how collective student habits could be summarized—not real collected data or verified emissions measurements.
+            </p>
+          </div>
+
+          <div class="demo-stats-grid">
+            <div class="demo-stat-box">
+              <span class="demo-stat-number">1,250</span>
+              <span class="demo-stat-label">Single-use bottles avoided (example data)</span>
+            </div>
+            <div class="demo-stat-box">
+              <span class="demo-stat-number">340</span>
+              <span class="demo-stat-label">Walk, bike, or transit trips logged (example data)</span>
+            </div>
+            <div class="demo-stat-box">
+              <span class="demo-stat-number">480</span>
+              <span class="demo-stat-label">Reusable meal containers used (example data)</span>
+            </div>
+          </div>
+        </aside>
+
+        <div class="about-footer-note">
+          <h3>How Your Data Is Handled</h3>
+          <p>
+            EcoTrack Campus runs completely offline as a static web project. Any habits you check off are saved exclusively inside your browser&rsquo;s <code>localStorage</code> on this device. No personal information is collected, transmitted, or shared with the school.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand"><strong>EcoTrack Campus</strong> &mdash; Student Sustainability Project</p>
+        <p class="footer-copy">Supporting UN SDGs 11, 12, and 13 through simple, private habit tracking.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#track-actions">Track Actions</a></li>
+          <li><a href="#challenges">Challenges</a></li>
+          <li><a href="#tips">Tips</a></li>
+          <li><a href="#about-sdgs">About &amp; SDGs</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
