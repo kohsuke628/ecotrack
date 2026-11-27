@@ -1,0 +1,2551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoTrack Campus — Small Actions. A Greener Campus.</title>
+  <!-- Google Font: Plus Jakarta Sans & Inter for clean, welcoming legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & COLOR PALETTE
+       Welcoming, calm, high-contrast nature palette (WCAG AA+ compliant)
+       ========================================================================== */
+    :root {
+      /* Core Palette */
+      --forest-900: #1B4332;
+      --forest-800: #24553F;
+      --forest-700: #2D6A4F;
+      --mint-600: #40916C;
+      --mint-400: #74C69D;
+      --mint-300: #95D5B2;
+      --mint-100: #D8F3DC;
+      --mint-50: #EDF9F0;
+
+      /* Warm Off-White Surfaces */
+      --bg-page: #FAF9F5;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F3F1EA;
+
+      /* Sunny Yellow Accent (paired with #1B4332 text for strong contrast) */
+      --sun-400: #F4D35E;
+      --sun-200: #FDF3C7;
+
+      /* Typography & Borders */
+      --text-primary: #162B22;
+      --text-secondary: #43574E;
+      --text-muted: #5C7067;
+      --border-light: #DFDDD3;
+      --border-mint: #B7E4C7;
+
+      /* Status Colors */
+      --error-bg: #FEF2F2;
+      --error-border: #DC2626;
+      --error-text: #991B1B;
+
+      /* Layout & Radii */
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --radius-pill: 9999px;
+
+      /* Elevation */
+      --shadow-sm: 0 2px 8px rgba(27, 67, 50, 0.05);
+      --shadow-md: 0 8px 24px rgba(27, 67, 50, 0.08);
+      --shadow-lg: 0 14px 32px rgba(27, 67, 50, 0.11);
+
+      /* Motion */
+      --transition-fast: 180ms ease;
+      --transition-base: 240ms ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      color: var(--forest-900);
+      margin-top: 0;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+
+    p {
+      margin-top: 0;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    /* Keyboard Focus Ring */
+    :focus-visible {
+      outline: 3px solid var(--mint-600);
+      outline-offset: 3px;
+    }
+
+    /* Skip to Main Content Link for Keyboard Users */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      background: var(--forest-900);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      z-index: 1000;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    /* Utility Container */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ==========================================================================
+       3. HEADER & NAVIGATION
+       ========================================================================== */
+    .site-header {
+      background-color: rgba(250, 249, 245, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--forest-900);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      padding: 6px 4px;
+      border-radius: var(--radius-sm);
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--forest-900), var(--mint-600));
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(27, 67, 50, 0.18);
+    }
+
+    .nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: var(--bg-card);
+      color: var(--forest-900);
+      cursor: pointer;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+      padding-bottom: 16px;
+    }
+
+    .nav-list.is-open {
+      display: flex;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .nav-btn:hover {
+      background-color: var(--mint-100);
+      color: var(--forest-900);
+    }
+
+    .nav-btn[aria-current="page"] {
+      background-color: var(--forest-900);
+      color: #FFFFFF;
+    }
+
+    /* Mobile Header Wrap */
+    @media (max-width: 819px) {
+      .nav-inner {
+        flex-wrap: wrap;
+        padding-top: 12px;
+        padding-bottom: 12px;
+      }
+    }
+
+    /* Desktop Nav Layout */
+    @media (min-width: 820px) {
+      .nav-toggle {
+        display: none;
+      }
+      .nav-list {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        width: auto;
+        padding-bottom: 0;
+        gap: 6px;
+      }
+      .nav-btn {
+        width: auto;
+        text-align: center;
+      }
+    }
+
+    /* ==========================================================================
+       4. BUTTONS, BADGES & SHARED COMPONENTS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      padding: 12px 22px;
+      min-height: 46px;
+      border-radius: var(--radius-pill);
+      border: 2px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--forest-900);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(27, 67, 50, 0.18);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--forest-700);
+      box-shadow: 0 6px 16px rgba(27, 67, 50, 0.24);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--forest-900);
+      border-color: var(--forest-700);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--mint-100);
+    }
+
+    .btn-mint {
+      background-color: var(--mint-100);
+      color: var(--forest-900);
+      border-color: var(--mint-300);
+    }
+
+    .btn-mint:hover {
+      background-color: var(--mint-300);
+    }
+
+    .btn-sm {
+      padding: 8px 16px;
+      min-height: 38px;
+      font-size: 0.88rem;
+    }
+
+    /* Badges & Tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-sun {
+      background-color: var(--sun-400);
+      color: var(--forest-900);
+    }
+
+    .badge-mint {
+      background-color: var(--mint-100);
+      color: var(--forest-900);
+    }
+
+    .badge-demo {
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-light);
+      font-weight: 600;
+    }
+
+    .badge-user {
+      background-color: var(--sun-200);
+      color: var(--forest-900);
+      border: 1px solid var(--sun-400);
+    }
+
+    /* Category Pills */
+    .cat-reusable { background-color: #E0F5E9; color: #164E35; }
+    .cat-transport { background-color: #E2F1FA; color: #163E5C; }
+    .cat-energy { background-color: #FEF3C7; color: #5C4308; }
+    .cat-waste { background-color: #EDE9FE; color: #3B286E; }
+
+    /* Cards */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-mint {
+      background: linear-gradient(145deg, var(--mint-50) 0%, var(--mint-100) 100%);
+      border: 1px solid var(--border-mint);
+    }
+
+    /* Accessible Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background-color: var(--bg-subtle);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      border: 1px solid rgba(27, 67, 50, 0.08);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--forest-700), var(--mint-600));
+      border-radius: var(--radius-pill);
+      transition: width 350ms ease;
+    }
+
+    /* Live Toast Banner */
+    .toast-region {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      left: 20px;
+      max-width: 440px;
+      margin-left: auto;
+      z-index: 200;
+      pointer-events: none;
+    }
+
+    .toast-card {
+      background-color: var(--forest-900);
+      color: #FFFFFF;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      border-left: 5px solid var(--sun-400);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 220ms ease, transform 220ms ease;
+    }
+
+    .toast-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       5. VIEW SECTIONS & PAGE HEADERS
+       ========================================================================== */
+    main {
+      flex: 1;
+      padding: 28px 0 64px;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 220ms ease;
+    }
+
+    .view-section.is-active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-header {
+      margin-bottom: 28px;
+      max-width: 720px;
+    }
+
+    .page-header h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      margin-bottom: 10px;
+    }
+
+    .page-header p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      margin-bottom: 0;
+    }
+
+    .section-spacing {
+      margin-top: 44px;
+    }
+
+    /* ==========================================================================
+       6. HOME VIEW STYLES
+       ========================================================================== */
+    .hero-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, var(--mint-50) 60%, var(--mint-100) 100%);
+      border: 1px solid var(--border-mint);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 4vw, 44px);
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .hero-card {
+        grid-template-columns: 1.25fr 0.95fr;
+      }
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4.2vw, 3rem);
+      font-weight: 800;
+      margin: 14px 0 16px;
+      color: var(--forest-900);
+    }
+
+    .hero-subtitle {
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      max-width: 54ch;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-illustration-wrap {
+      background-color: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border-mint);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Summary Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .stat-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background-color: var(--mint-100);
+      color: var(--forest-900);
+      display: grid;
+      place-items: center;
+    }
+
+    .stat-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--forest-900);
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 0.98rem;
+    }
+
+    .stat-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Featured Challenge Banner */
+    .featured-challenge {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    @media (min-width: 760px) {
+      .featured-challenge {
+        grid-template-columns: 1.5fr 1fr;
+      }
+    }
+
+    /* How It Works Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .step-card {
+      position: relative;
+      padding-top: 26px;
+    }
+
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: var(--sun-400);
+      color: var(--forest-900);
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    /* ==========================================================================
+       7. LOG AN ACTION VIEW STYLES
+       ========================================================================== */
+    .log-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .log-layout {
+        grid-template-columns: 1fr 1.15fr;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 600;
+      color: var(--forest-900);
+      margin-bottom: 7px;
+      font-size: 0.95rem;
+    }
+
+    .required-mark {
+      color: var(--forest-700);
+      font-weight: 700;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-light);
+      background-color: #FFFFFF;
+      color: var(--text-primary);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .form-control:hover {
+      border-color: var(--mint-600);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--forest-700);
+      box-shadow: 0 0 0 3px rgba(64, 145, 108, 0.22);
+    }
+
+    .form-control[aria-invalid="true"] {
+      border-color: var(--error-border);
+      background-color: var(--error-bg);
+    }
+
+    .error-msg {
+      color: var(--error-text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .error-msg.is-visible {
+      display: block;
+    }
+
+    .success-banner {
+      display: none;
+      background-color: var(--mint-100);
+      border: 1.5px solid var(--mint-600);
+      color: var(--forest-900);
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+
+    .success-banner.is-visible {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    /* Filter Toolbar */
+    .filter-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      padding: 7px 14px;
+      min-height: 36px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--mint-600);
+      color: var(--forest-900);
+    }
+
+    .filter-pill[aria-pressed="true"] {
+      background-color: var(--forest-900);
+      border-color: var(--forest-900);
+      color: #FFFFFF;
+    }
+
+    /* Activity Feed Items */
+    .activity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .activity-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .activity-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .activity-title {
+      font-weight: 700;
+      color: var(--forest-900);
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .activity-note {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      background-color: var(--bg-subtle);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      margin: 0;
+    }
+
+    .activity-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       8. CHALLENGES VIEW STYLES
+       ========================================================================== */
+    .challenges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .challenge-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform var(--transition-base), box-shadow var(--transition-base);
+    }
+
+    .challenge-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .challenge-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .challenge-duration {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .challenge-stats-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .btn-join {
+      width: 100%;
+    }
+
+    .btn-join[aria-pressed="true"] {
+      background-color: var(--mint-100);
+      color: var(--forest-900);
+      border-color: var(--mint-600);
+      box-shadow: none;
+    }
+
+    /* ==========================================================================
+       9. IMPACT VIEW STYLES
+       ========================================================================== */
+    .demo-notice-banner {
+      background-color: var(--sun-200);
+      border: 1px solid var(--sun-400);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 24px;
+      color: var(--forest-900);
+      font-size: 0.94rem;
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      margin-top: 24px;
+    }
+
+    @media (min-width: 820px) {
+      .impact-grid {
+        grid-template-columns: 1.2fr 1fr;
+      }
+    }
+
+    .chart-row {
+      margin-bottom: 16px;
+    }
+
+    .chart-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .chart-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .chart-bar-bg {
+      width: 100%;
+      height: 14px;
+      background-color: var(--bg-subtle);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .chart-bar-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      transition: width 350ms ease;
+    }
+
+    .fill-reusable { background-color: #2D6A4F; }
+    .fill-transport { background-color: #2B6CB0; }
+    .fill-energy { background-color: #D69E2E; }
+    .fill-waste { background-color: #6B46C1; }
+
+    .estimate-list {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .estimate-item {
+      background-color: var(--bg-subtle);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .estimate-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--forest-900);
+    }
+
+    /* ==========================================================================
+       10. ABOUT VIEW STYLES
+       ========================================================================== */
+    .sdg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+      margin-top: 18px;
+    }
+
+    .sdg-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+      color: #FFFFFF;
+    }
+
+    .sdg-12 { background-color: #BF8B2E; }
+    .sdg-13 { background-color: #3F7E44; }
+    .sdg-11 { background-color: #D97706; }
+
+    /* Empty State Box */
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background-color: var(--bg-card);
+      border: 1.5px dashed var(--border-light);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+    }
+
+    .empty-state svg {
+      margin: 0 auto 12px;
+      color: var(--mint-600);
+    }
+
+    /* ==========================================================================
+       11. FOOTER
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--forest-900);
+      color: #E8F5EC;
+      padding: 32px 0;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 768px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .footer-brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .footer-note {
+      font-size: 0.9rem;
+      color: #C7E6D2;
+      max-width: 58ch;
+      margin: 0;
+    }
+
+    .btn-reset-demo {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--transition-fast);
+      align-self: flex-start;
+    }
+
+    @media (min-width: 768px) {
+      .btn-reset-demo {
+        align-self: center;
+      }
+    }
+
+    .btn-reset-demo:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+  </style>
+</head>
+<body>
+  <!-- Accessible Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ========================================================================
+       TOP NAVIGATION HEADER
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-link" data-nav-target="home">
+        <span class="brand-mark" aria-hidden="true">
+          <!-- Leaf Brand Icon -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
+        <span>EcoTrack Campus</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Toggle navigation menu"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-list" id="primary-navigation">
+          <li><button type="button" class="nav-btn" data-view="home" aria-current="page">Home</button></li>
+          <li><button type="button" class="nav-btn" data-view="log">Log an Action</button></li>
+          <li><button type="button" class="nav-btn" data-view="challenges">Challenges</button></li>
+          <li><button type="button" class="nav-btn" data-view="impact">Impact</button></li>
+          <li><button type="button" class="nav-btn" data-view="about">About</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT AREA (5 VIEWS)
+       ======================================================================== -->
+  <main id="main-content" class="container" tabindex="-1">
+
+    <!-- ======================================================================
+         VIEW 1: HOME
+         ====================================================================== -->
+    <section id="view-home" class="view-section is-active" aria-labelledby="hero-heading">
+      <div class="hero-card">
+        <div>
+          <span class="badge badge-sun">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+            Campus Sustainability Habit Tracker
+          </span>
+          <h1 id="hero-heading" class="hero-title">Small actions. A greener campus.</h1>
+          <p class="hero-subtitle">
+            EcoTrack Campus helps students build realistic, everyday sustainable habits. Log simple eco-friendly choices, join friendly campus challenges, and celebrate what our school community achieves together.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-view-jump="log">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="16"/>
+                <line x1="8" y1="12" x2="16" y2="12"/>
+              </svg>
+              Log an action
+            </button>
+            <button type="button" class="btn btn-secondary" data-view-jump="challenges">
+              Explore challenges
+            </button>
+          </div>
+        </div>
+
+        <!-- Custom Nature & Campus SVG Illustration -->
+        <div class="hero-illustration-wrap" aria-hidden="true">
+          <svg viewBox="0 0 360 260" width="100%" height="auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Soft Mint Sun & Hills -->
+            <circle cx="285" cy="56" r="28" fill="#F4D35E" opacity="0.85"/>
+            <path d="M16 218C74 176 142 178 202 212C252 238 308 214 344 190V242H16V218Z" fill="#D8F3DC"/>
+            <path d="M16 228C96 202 184 204 344 226V244H16V228Z" fill="#95D5B2"/>
+
+            <!-- Reusable Water Bottle Card -->
+            <rect x="42" y="42" width="84" height="96" rx="18" fill="#FFFFFF" stroke="#B7E4C7" stroke-width="2"/>
+            <rect x="74" y="56" width="20" height="8" rx="3" fill="#1B4332"/>
+            <rect x="68" y="66" width="32" height="54" rx="8" fill="#40916C"/>
+            <path d="M78 88C82 82 90 82 90 90C90 96 82 98 78 94C76 92 76 90 78 88Z" fill="#D8F3DC"/>
+
+            <!-- Bicycle Card -->
+            <rect x="142" y="28" width="96" height="96" rx="18" fill="#FFFFFF" stroke="#B7E4C7" stroke-width="2"/>
+            <circle cx="170" cy="92" r="14" stroke="#1B4332" stroke-width="3"/>
+            <circle cx="212" cy="92" r="14" stroke="#1B4332" stroke-width="3"/>
+            <path d="M170 92L184 72H202L212 92M184 72L192 92H170M199 65H208" stroke="#2D6A4F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Leaf & Recycling Card -->
+            <rect x="108" y="138" width="144" height="76" rx="18" fill="#1B4332"/>
+            <path d="M142 188C142 168 158 158 176 158C176 176 164 190 142 188Z" fill="#95D5B2"/>
+            <path d="M142 188L164 168" stroke="#1B4332" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="188" y="164" width="44" height="8" rx="4" fill="#F4D35E"/>
+            <rect x="188" y="178" width="32" height="8" rx="4" fill="#D8F3DC"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Campus Summary Cards -->
+      <section class="section-spacing" aria-labelledby="summary-heading">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px;">
+          <h2 id="summary-heading" style="margin: 0; font-size: 1.4rem;">Campus Snapshot</h2>
+          <span class="badge badge-demo">Sample / Demo Data + Your Live Logs</span>
+        </div>
+
+        <div class="stats-grid">
+          <article class="card stat-card">
+            <div class="stat-top">
+              <span class="stat-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                  <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                </svg>
+              </span>
+              <span class="badge badge-mint">Community Total</span>
+            </div>
+            <div>
+              <div class="stat-value" id="home-total-actions">342</div>
+              <div class="stat-label">Actions Logged</div>
+              <div class="stat-sub" id="home-user-actions-note">Includes 336 sample actions + 6 recent entries</div>
+            </div>
+          </article>
+
+          <article class="card stat-card">
+            <div class="stat-top">
+              <span class="stat-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </span>
+              <span class="badge badge-demo">Sample Baseline</span>
+            </div>
+            <div>
+              <div class="stat-value">128</div>
+              <div class="stat-label">Participating Students</div>
+              <div class="stat-sub">Across 6 campus clubs &amp; classes</div>
+            </div>
+          </article>
+
+          <article class="card stat-card">
+            <div class="stat-top">
+              <span class="stat-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+                  <line x1="4" y1="22" x2="4" y2="15"/>
+                </svg>
+              </span>
+              <span class="badge badge-sun" id="home-joined-badge">0 Joined by You</span>
+            </div>
+            <div>
+              <div class="stat-value">4</div>
+              <div class="stat-label">Active Challenges</div>
+              <div class="stat-sub">Open to all students &amp; staff</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- This Week's Challenge Feature Card -->
+      <section class="section-spacing" aria-labelledby="weekly-challenge-heading">
+        <div class="card card-mint featured-challenge">
+          <div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px;">
+              <span class="badge badge-sun">This Week's Challenge</span>
+              <span class="badge cat-reusable">Reusable Items</span>
+            </div>
+            <h2 id="weekly-challenge-heading" style="font-size: 1.55rem; margin-bottom: 8px;">Reusable Week</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 16px;">
+              Use a reusable water bottle, coffee mug, or lunch container on campus this week. Every refill and packed lunch helps cut down single-use packaging.
+            </p>
+            <div class="challenge-stats-row">
+              <span id="featured-challenge-participants">84 students participating</span>
+              <span id="featured-challenge-progress-text">142 / 180 check-ins (79%)</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="Reusable Week community progress" aria-valuenow="79" aria-valuemin="0" aria-valuemax="100" id="featured-challenge-bar-wrap">
+              <div class="progress-fill" id="featured-challenge-bar" style="width: 79%;"></div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <button type="button" class="btn btn-primary" id="featured-join-btn" data-challenge-id="reusable-week">
+              Join challenge
+            </button>
+            <button type="button" class="btn btn-secondary" data-view-jump="challenges">
+              See all 4 challenges
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works Section -->
+      <section class="section-spacing" aria-labelledby="how-heading">
+        <h2 id="how-heading" style="font-size: 1.45rem; margin-bottom: 18px;">How EcoTrack Campus Works</h2>
+        <div class="steps-grid">
+          <article class="card step-card">
+            <span class="step-number" aria-hidden="true">1</span>
+            <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Choose an action</h3>
+            <p style="color: var(--text-secondary); margin: 0;">
+              Pick a practical everyday habit across Waste, Transport, Energy, or Reusable Items—no perfection required.
+            </p>
+          </article>
+
+          <article class="card step-card">
+            <span class="step-number" aria-hidden="true">2</span>
+            <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Log it in seconds</h3>
+            <p style="color: var(--text-secondary); margin: 0;">
+              Select your action, confirm today's date, and optionally jot down a quick note about what worked well.
+            </p>
+          </article>
+
+          <article class="card step-card">
+            <span class="step-number" aria-hidden="true">3</span>
+            <h3 style="font-size: 1.15rem; margin-bottom: 8px;">See community progress</h3>
+            <p style="color: var(--text-secondary); margin: 0;">
+              Watch our shared campus totals, category breakdown, and term goal grow step by step together.
+            </p>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 2: LOG AN ACTION
+         ====================================================================== -->
+    <section id="view-log" class="view-section" aria-labelledby="log-heading">
+      <div class="page-header">
+        <h1 id="log-heading">Log an Eco-Friendly Action</h1>
+        <p>Every small habit counts. Record an action you took today and add it to the campus activity feed.</p>
+      </div>
+
+      <div class="log-layout">
+        <!-- Action Submission Form -->
+        <div class="card">
+          <h2 style="font-size: 1.25rem; margin-bottom: 16px;">Record Your Habit</h2>
+
+          <!-- Accessible Status Banner -->
+          <div id="log-success-banner" class="success-banner" role="status" aria-live="polite">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            <div id="log-success-text">Action logged! Thank you for contributing to a greener campus.</div>
+          </div>
+
+          <form id="action-log-form" novalidate>
+            <!-- Category Selector -->
+            <div class="form-group">
+              <label for="action-category" class="form-label">
+                Action Category <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <select id="action-category" name="category" class="form-control" required aria-describedby="category-error">
+                <option value="">-- Select a category --</option>
+                <option value="Reusable Items">Reusable Items</option>
+                <option value="Transport">Transport</option>
+                <option value="Energy">Energy</option>
+                <option value="Waste">Waste</option>
+              </select>
+              <div id="category-error" class="error-msg" role="alert">Please choose an action category.</div>
+            </div>
+
+            <!-- Action Selector (Populated based on category) -->
+            <div class="form-group">
+              <label for="action-choice" class="form-label">
+                Specific Action <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <select id="action-choice" name="action" class="form-control" required aria-describedby="action-error">
+                <option value="">-- Choose a category first --</option>
+              </select>
+              <div id="action-error" class="error-msg" role="alert">Please select the eco-friendly action you took.</div>
+            </div>
+
+            <!-- Date Field -->
+            <div class="form-group">
+              <label for="action-date" class="form-label">
+                Date <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input type="date" id="action-date" name="date" class="form-control" required aria-describedby="date-error" />
+              <div id="date-error" class="error-msg" role="alert">Please enter a valid date for this action.</div>
+            </div>
+
+            <!-- Optional Note -->
+            <div class="form-group">
+              <label for="action-note" class="form-label">
+                Optional Note <span style="font-weight: 400; color: var(--text-muted);">(encouragement or context)</span>
+              </label>
+              <textarea
+                id="action-note"
+                name="note"
+                rows="3"
+                maxlength="180"
+                class="form-control"
+                placeholder="e.g., Brought my insulated bottle to morning lecture and refilled at the library."
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              Save Action to Campus Feed
+            </button>
+          </form>
+        </div>
+
+        <!-- Recent Activity Feed -->
+        <div>
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px;">
+            <h2 style="font-size: 1.25rem; margin: 0;">Recent Campus Activity</h2>
+            <span class="badge badge-demo" id="activity-count-badge">6 entries shown</span>
+          </div>
+
+          <!-- Search & Category Filter Controls -->
+          <div class="filter-toolbar" role="search" aria-label="Filter recent campus actions">
+            <label for="activity-search" class="sr-only">Search logged actions or notes</label>
+            <input
+              type="search"
+              id="activity-search"
+              class="form-control"
+              placeholder="Search logged actions or notes..."
+            />
+
+            <div class="filter-pills" id="activity-category-filters" role="group" aria-label="Filter actions by category">
+              <button type="button" class="filter-pill" data-filter-cat="All" aria-pressed="true">All</button>
+              <button type="button" class="filter-pill" data-filter-cat="Reusable Items" aria-pressed="false">Reusable Items</button>
+              <button type="button" class="filter-pill" data-filter-cat="Transport" aria-pressed="false">Transport</button>
+              <button type="button" class="filter-pill" data-filter-cat="Energy" aria-pressed="false">Energy</button>
+              <button type="button" class="filter-pill" data-filter-cat="Waste" aria-pressed="false">Waste</button>
+            </div>
+          </div>
+
+          <!-- Activity Feed List -->
+          <div id="activity-feed-list" class="activity-list" aria-live="polite"></div>
+
+          <!-- Empty State for Activity Feed -->
+          <div id="activity-empty-state" class="empty-state" hidden>
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <h3 style="font-size: 1.1rem; margin-bottom: 6px;">No matching actions found</h3>
+            <p style="margin-bottom: 14px;">Try adjusting your search keywords or viewing all categories.</p>
+            <button type="button" class="btn btn-secondary btn-sm" id="clear-activity-filters">Clear filters</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 3: CHALLENGES
+         ====================================================================== -->
+    <section id="view-challenges" class="view-section" aria-labelledby="challenges-heading">
+      <div class="page-header">
+        <h1 id="challenges-heading">Campus Sustainability Challenges</h1>
+        <p>Join a collaborative campus challenge at your own pace. There are no leaderboards—just shared milestones we reach together.</p>
+      </div>
+
+      <!-- Challenge Search & Filter Toolbar -->
+      <div class="filter-toolbar" role="search" aria-label="Filter campus challenges" style="max-width: 720px; margin-bottom: 24px;">
+        <label for="challenge-search" class="sr-only">Search challenges</label>
+        <input
+          type="search"
+          id="challenge-search"
+          class="form-control"
+          placeholder="Search challenges by title or description..."
+        />
+
+        <div class="filter-pills" id="challenge-category-filters" role="group" aria-label="Filter challenges by category">
+          <button type="button" class="filter-pill" data-challenge-cat="All" aria-pressed="true">All</button>
+          <button type="button" class="filter-pill" data-challenge-cat="Reusable Items" aria-pressed="false">Reusable Items</button>
+          <button type="button" class="filter-pill" data-challenge-cat="Transport" aria-pressed="false">Transport</button>
+          <button type="button" class="filter-pill" data-challenge-cat="Energy" aria-pressed="false">Energy</button>
+          <button type="button" class="filter-pill" data-challenge-cat="Waste" aria-pressed="false">Waste</button>
+        </div>
+      </div>
+
+      <!-- Challenges Grid -->
+      <div id="challenges-grid" class="challenges-grid" aria-live="polite"></div>
+
+      <!-- Empty State for Challenges -->
+      <div id="challenges-empty-state" class="empty-state" hidden>
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+        </svg>
+        <h3 style="font-size: 1.1rem; margin-bottom: 6px;">No challenges match that filter</h3>
+        <p style="margin-bottom: 14px;">Reset your search or category filter to view all active campus challenges.</p>
+        <button type="button" class="btn btn-secondary btn-sm" id="clear-challenge-filters">Show all challenges</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 4: IMPACT
+         ====================================================================== -->
+    <section id="view-impact" class="view-section" aria-labelledby="impact-heading">
+      <div class="page-header">
+        <h1 id="impact-heading">Community Impact Dashboard</h1>
+        <p>See how everyday student habits add up across our campus this term.</p>
+      </div>
+
+      <!-- Explicit Sample / Demo Data Disclosure Banner -->
+      <div class="demo-notice-banner" role="note">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="16" x2="12" y2="12"/>
+          <line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+        <div>
+          <strong>Sample / Demo Data Notice:</strong> Baseline figures shown below (336 preloaded actions and 128 participants) are sample demonstration data created for this web programming project. Any actions you log or challenges you join in this browser update these totals in real time.
+        </div>
+      </div>
+
+      <!-- Top Summary Totals -->
+      <div class="stats-grid">
+        <article class="card stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Total Actions Logged</span>
+            <span class="badge badge-demo">Sample + Live</span>
+          </div>
+          <div class="stat-value" id="impact-total-actions">342</div>
+          <div class="stat-sub">Combined campus habit check-ins</div>
+        </article>
+
+        <article class="card stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Participating Students</span>
+            <span class="badge badge-demo">Sample Data</span>
+          </div>
+          <div class="stat-value">128</div>
+          <div class="stat-sub">Students taking part this semester</div>
+        </article>
+
+        <article class="card stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Your Joined Challenges</span>
+            <span class="badge badge-mint">Saved Locally</span>
+          </div>
+          <div class="stat-value" id="impact-joined-challenges">0 / 4</div>
+          <div class="stat-sub">Active campus initiatives joined</div>
+        </article>
+      </div>
+
+      <!-- Term Goal Progress Card -->
+      <div class="card card-mint" style="margin-top: 24px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+          <div>
+            <span class="badge badge-sun" style="margin-bottom: 6px;">Campus Term Goal</span>
+            <h2 style="font-size: 1.35rem; margin: 0;">500 Actions This Term</h2>
+          </div>
+          <div style="text-align: right;">
+            <strong style="font-size: 1.25rem; color: var(--forest-900);" id="term-goal-fraction">342 / 500 actions</strong>
+            <div style="font-size: 0.88rem; color: var(--text-secondary);" id="term-goal-percent">68% toward our shared goal</div>
+          </div>
+        </div>
+
+        <div class="progress-track" role="progressbar" aria-label="Progress toward 500 actions this term" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" id="term-goal-bar-wrap">
+          <div class="progress-fill" id="term-goal-bar" style="width: 68%;"></div>
+        </div>
+        <p style="font-size: 0.92rem; color: var(--text-secondary); margin: 12px 0 0;" id="term-goal-encouragement">
+          We are more than two-thirds of the way to 500 logged habits! Log an action anytime to nudge the bar forward.
+        </p>
+      </div>
+
+      <!-- Breakdown Chart & Illustrative Context -->
+      <div class="impact-grid">
+        <!-- Category Breakdown Visualization -->
+        <article class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 16px;">
+            <h2 style="font-size: 1.25rem; margin: 0;">Actions by Category</h2>
+            <span class="badge badge-demo">Sample + Live</span>
+          </div>
+          <div id="category-breakdown-chart"></div>
+        </article>
+
+        <!-- Transparent, Non-Exaggerated Illustrative Estimate -->
+        <article class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;">
+            <h2 style="font-size: 1.25rem; margin: 0;">Illustrative Activity Context</h2>
+            <span class="badge badge-sun">Estimate Only</span>
+          </div>
+          <p style="font-size: 0.92rem; color: var(--text-secondary);">
+            To help visualize everyday habits in tangible terms, here is an <strong>illustrative estimate</strong> based on our demo and logged counts:
+          </p>
+
+          <ul class="estimate-list">
+            <li class="estimate-item">
+              <div>
+                <strong>Single-Use Items Avoided</strong>
+                <div style="font-size: 0.82rem; color: var(--text-muted);">Assumes ~1 disposable bottle/cup/box avoided per Reusable Items log</div>
+              </div>
+              <span class="estimate-num" id="est-reusable-count">124</span>
+            </li>
+            <li class="estimate-item">
+              <div>
+                <strong>Lower-Impact Commutes</strong>
+                <div style="font-size: 0.82rem; color: var(--text-muted);">Assumes ~1 short solo car trip replaced per Transport log</div>
+              </div>
+              <span class="estimate-num" id="est-transport-count">92</span>
+            </li>
+          </ul>
+
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0;">
+            <em>Methodology note:</em> These figures are simple illustrative estimates for educational demonstration—not verified carbon offsets or exact lifecycle measurements.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 5: ABOUT
+         ====================================================================== -->
+    <section id="view-about" class="view-section" aria-labelledby="about-heading">
+      <div class="page-header">
+        <h1 id="about-heading">About EcoTrack Campus</h1>
+        <p>A student-centered web application designed to make everyday campus sustainability approachable, visible, and encouraging.</p>
+      </div>
+
+      <div class="card" style="margin-bottom: 24px;">
+        <h2 style="font-size: 1.3rem; margin-bottom: 10px;">Project Purpose &amp; How to Use It</h2>
+        <p style="color: var(--text-secondary);">
+          Many students care about the environment, yet campus sustainability initiatives can sometimes feel overwhelming or overly technical. <strong>EcoTrack Campus</strong> focuses on small, achievable habits that fit into a busy school day—like refilling a reusable bottle between classes, walking or biking to campus, sorting lunch waste properly, or turning off lights in an empty study room.
+        </p>
+        <p style="color: var(--text-secondary); margin-bottom: 0;">
+          <strong>Who it is for:</strong> Individual students can log habits and track personal consistency in their browser, while teachers and campus sustainability clubs can use the Challenges and Impact views during workshops or class discussions to spark positive collective momentum.
+        </p>
+      </div>
+
+      <h2 style="font-size: 1.35rem; margin-bottom: 8px;">Connection to the UN Sustainable Development Goals</h2>
+      <p style="color: var(--text-secondary); max-width: 72ch;">
+        EcoTrack Campus aligns its everyday campus actions with three United Nations Sustainable Development Goals (SDGs):
+      </p>
+
+      <div class="sdg-grid">
+        <article class="card">
+          <span class="sdg-badge sdg-12">SDG 12</span>
+          <h3 style="font-size: 1.12rem; margin-bottom: 8px;">Responsible Consumption and Production</h3>
+          <p style="color: var(--text-secondary); font-size: 0.94rem; margin: 0;">
+            Supports mindful resource use by encouraging reusable water bottles, coffee cups, lunch containers, and accurate recycling and composting across campus dining and study spaces.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="sdg-badge sdg-13">SDG 13</span>
+          <h3 style="font-size: 1.12rem; margin-bottom: 8px;">Climate Action</h3>
+          <p style="color: var(--text-secondary); font-size: 0.94rem; margin: 0;">
+            Builds everyday awareness around energy conservation—such as powering down idle electronics and switching off classroom lights—alongside lower-emission ways of getting to school.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="sdg-badge sdg-11">SDG 11</span>
+          <h3 style="font-size: 1.12rem; margin-bottom: 8px;">Sustainable Cities and Communities</h3>
+          <p style="color: var(--text-secondary); font-size: 0.94rem; margin: 0;">
+            Strengthens a walkable, bike-friendly, and connected campus community where students share responsibility for caring for shared buildings, pathways, and green spaces.
+          </p>
+        </article>
+      </div>
+
+      <!-- Thoughtful Scope & Limitations Card -->
+      <div class="card card-mint" style="margin-top: 24px;">
+        <h2 style="font-size: 1.18rem; margin-bottom: 8px;">A Realistic Perspective on Impact</h2>
+        <p style="color: var(--text-secondary); margin: 0;">
+          EcoTrack Campus is designed to encourage everyday personal habits, peer inspiration, and campus-wide participation. We recognize that logging habits in a web app does not by itself solve systemic environmental or climate challenges—lasting progress also relies on campus infrastructure, institutional policy, and broader community action.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Live Toast Notification Region -->
+  <div class="toast-region" aria-live="polite" aria-atomic="true">
+    <div id="toast-card" class="toast-card" role="status">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4D35E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+        <polyline points="22 4 12 14.01 9 11.01"/>
+      </svg>
+      <span id="toast-message"></span>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SITE FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#95D5B2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+          <span>EcoTrack Campus</span>
+        </div>
+        <p class="footer-note">
+          Encouraging everyday student sustainability habits in support of UN SDGs 11, 12, and 13. Preloaded numbers represent sample demonstration data.
+        </p>
+      </div>
+
+      <button type="button" class="btn-reset-demo" id="reset-demo-btn" title="Restore initial sample logs and challenges">
+        Reset Demo Data
+      </button>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       JAVASCRIPT APPLICATION LOGIC (State, Validation, Persistence, UI)
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. CONSTANTS & SAMPLE DATA
+         ---------------------------------------------------------------------- */
+      const STORAGE_KEYS = {
+        USER_ACTIONS: 'ecotrack_actions_v1',
+        JOINED_CHALLENGES: 'ecotrack_joined_challenges_v1'
+      };
+
+      const TERM_GOAL = 500;
+
+      // Baseline counts representing earlier campus activity before the 6 sample feed entries
+      const BASELINE_CATEGORY_COUNTS = {
+        'Reusable Items': 122,
+        'Transport': 90,
+        'Energy': 68,
+        'Waste': 56
+      }; // Sum = 336 (+ 6 sample feed items = 342 initial actions)
+
+      // Curated everyday actions per category
+      const ACTION_OPTIONS = {
+        'Reusable Items': [
+          'Used a reusable water bottle',
+          'Brought a reusable lunch container',
+          'Used a reusable coffee cup or mug',
+          'Carried a reusable tote bag on campus'
+        ],
+        'Transport': [
+          'Walked to campus',
+          'Biked or scootered to school',
+          'Took public transit or campus shuttle',
+          'Carpooled with classmates'
+        ],
+        'Energy': [
+          'Switched off empty classroom lights',
+          'Unplugged idle chargers and electronics',
+          'Used natural daylight instead of overhead lamps',
+          'Enabled power-saving sleep mode on laptop'
+        ],
+        'Waste': [
+          'Sorted recycling and compost properly',
+          'Went paperless for class notes',
+          'Donated or swapped unused school supplies',
+          'Avoided single-use utensils at lunch'
+        ]
+      };
+
+      // Helper to produce realistic recent dates relative to today
+      function getRelativeDateISO(daysAgo) {
+        const d = new Date();
+        d.setDate(d.getDate() - daysAgo);
+        const year = d.getFullYear();
+        const month = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+      }
+
+      // 6 Preloaded Sample/Demo Entries for First Load
+      const SAMPLE_FEED_ACTIONS = [
+        {
+          id: 'sample-1',
+          category: 'Reusable Items',
+          action: 'Used a reusable water bottle',
+          date: getRelativeDateISO(0),
+          note: 'Refilled at the Science Building hydration station before lab.',
+          isSample: true
+        },
+        {
+          id: 'sample-2',
+          category: 'Transport',
+          action: 'Walked to campus',
+          date: getRelativeDateISO(0),
+          note: 'Great crisp morning walk along the greenway path.',
+          isSample: true
+        },
+        {
+          id: 'sample-3',
+          category: 'Energy',
+          action: 'Switched off empty classroom lights',
+          date: getRelativeDateISO(1),
+          note: 'Turned off the lights and projector after our study group wrapped up.',
+          isSample: true
+        },
+        {
+          id: 'sample-4',
+          category: 'Waste',
+          action: 'Sorted recycling and compost properly',
+          date: getRelativeDateISO(1),
+          note: 'Used the compost bin in the Student Union dining hall.',
+          isSample: true
+        },
+        {
+          id: 'sample-5',
+          category: 'Reusable Items',
+          action: 'Brought a reusable lunch container',
+          date: getRelativeDateISO(2),
+          note: 'Packed leftovers from home instead of buying takeout packaging.',
+          isSample: true
+        },
+        {
+          id: 'sample-6',
+          category: 'Transport',
+          action: 'Took public transit or campus shuttle',
+          date: getRelativeDateISO(2),
+          note: 'Rode the campus loop bus with two classmates.',
+          isSample: true
+        }
+      ];
+
+      // 4 Campus Challenges
+      const CHALLENGES_DATA = [
+        {
+          id: 'reusable-week',
+          title: 'Reusable Week',
+          description: 'Use a reusable bottle or lunch container.',
+          category: 'Reusable Items',
+          duration: '7 Days • Current Week',
+          baseParticipants: 84,
+          currentCheckIns: 142,
+          goalCheckIns: 180,
+          unitLabel: 'check-ins'
+        },
+        {
+          id: 'walk-wheel-ride',
+          title: 'Walk, Wheel or Ride',
+          description: 'Choose a lower-impact way to travel to school.',
+          category: 'Transport',
+          duration: '2 Weeks • Campus Mobility',
+          baseParticipants: 63,
+          currentCheckIns: 118,
+          goalCheckIns: 150,
+          unitLabel: 'trips'
+        },
+        {
+          id: 'lights-off',
+          title: 'Lights Off',
+          description: 'Switch off classroom lights when appropriate.',
+          category: 'Energy',
+          duration: 'Ongoing • Fall Term',
+          baseParticipants: 51,
+          currentCheckIns: 89,
+          goalCheckIns: 120,
+          unitLabel: 'check-ins'
+        },
+        {
+          id: 'mindful-sorting',
+          title: 'Mindful Sorting Station',
+          description: 'Separate recyclables, compost, and landfill waste properly at campus dining halls.',
+          category: 'Waste',
+          duration: '10 Days • Dining Initiative',
+          baseParticipants: 47,
+          currentCheckIns: 76,
+          goalCheckIns: 100,
+          unitLabel: 'check-ins'
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. APPLICATION STATE & LOCALSTORAGE HELPERS
+         ---------------------------------------------------------------------- */
+      const state = {
+        activeView: 'home',
+        userActions: [],
+        joinedChallenges: [],
+        activitySearch: '',
+        activityCategoryFilter: 'All',
+        challengeSearch: '',
+        challengeCategoryFilter: 'All'
+      };
+
+      function loadPersistedState() {
+        try {
+          const savedActions = localStorage.getItem(STORAGE_KEYS.USER_ACTIONS);
+          state.userActions = savedActions ? JSON.parse(savedActions) : [];
+          if (!Array.isArray(state.userActions)) state.userActions = [];
+        } catch (err) {
+          state.userActions = [];
+        }
+
+        try {
+          const savedJoined = localStorage.getItem(STORAGE_KEYS.JOINED_CHALLENGES);
+          state.joinedChallenges = savedJoined ? JSON.parse(savedJoined) : [];
+          if (!Array.isArray(state.joinedChallenges)) state.joinedChallenges = [];
+        } catch (err) {
+          state.joinedChallenges = [];
+        }
+      }
+
+      function saveUserActions() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.USER_ACTIONS, JSON.stringify(state.userActions));
+        } catch (err) {
+          // Gracefully ignore storage quota errors
+        }
+      }
+
+      function saveJoinedChallenges() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.JOINED_CHALLENGES, JSON.stringify(state.joinedChallenges));
+        } catch (err) {
+          // Gracefully ignore storage quota errors
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         3. UTILITY & FORMATTING HELPERS
+         ---------------------------------------------------------------------- */
+      function escapeHTML(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      function formatDisplayDate(isoDate) {
+        if (!isoDate) return '';
+        const parts = isoDate.split('-');
+        if (parts.length !== 3) return isoDate;
+        const dateObj = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        return dateObj.toLocaleDateString('en-US', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        });
+      }
+
+      function getCategoryBadgeClass(category) {
+        switch (category) {
+          case 'Reusable Items': return 'cat-reusable';
+          case 'Transport': return 'cat-transport';
+          case 'Energy': return 'cat-energy';
+          case 'Waste': return 'cat-waste';
+          default: return 'badge-mint';
+        }
+      }
+
+      function getCategoryIconSVG(category) {
+        switch (category) {
+          case 'Reusable Items':
+            return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6"/><path d="M10 2v3l-2 2v13a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V7l-2-2V2"/></svg>`;
+          case 'Transport':
+            return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>`;
+          case 'Energy':
+            return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>`;
+          case 'Waste':
+            return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/><path d="m13.378 9.633 4.096 1.098 1.097-4.096"/></svg>`;
+          default:
+            return '';
+        }
+      }
+
+      // Non-intrusive live toast notification
+      let toastTimer = null;
+      function showToast(message) {
+        const toastCard = document.getElementById('toast-card');
+        const toastMsg = document.getElementById('toast-message');
+        if (!toastCard || !toastMsg) return;
+
+        toastMsg.textContent = message;
+        toastCard.classList.add('is-visible');
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastCard.classList.remove('is-visible');
+        }, 3600);
+      }
+
+      /* ----------------------------------------------------------------------
+         4. COMPUTED METRICS (Combining Sample Baseline + User Logs)
+         ---------------------------------------------------------------------- */
+      function getAllFeedActions() {
+        return [...state.userActions, ...SAMPLE_FEED_ACTIONS];
+      }
+
+      function getCategoryTotals() {
+        const totals = {
+          'Reusable Items': BASELINE_CATEGORY_COUNTS['Reusable Items'],
+          'Transport': BASELINE_CATEGORY_COUNTS['Transport'],
+          'Energy': BASELINE_CATEGORY_COUNTS['Energy'],
+          'Waste': BASELINE_CATEGORY_COUNTS['Waste']
+        };
+
+        getAllFeedActions().forEach((item) => {
+          if (Object.prototype.hasOwnProperty.call(totals, item.category)) {
+            totals[item.category] += 1;
+          }
+        });
+
+        return totals;
+      }
+
+      function getTotalActionsCount() {
+        const totals = getCategoryTotals();
+        return Object.values(totals).reduce((sum, n) => sum + n, 0);
+      }
+
+      /* ----------------------------------------------------------------------
+         5. NAVIGATION & VIEW ROUTING
+         ---------------------------------------------------------------------- */
+      function switchView(viewName) {
+        const validViews = ['home', 'log', 'challenges', 'impact', 'about'];
+        if (!validViews.includes(viewName)) viewName = 'home';
+
+        state.activeView = viewName;
+
+        // Toggle section visibility
+        document.querySelectorAll('.view-section').forEach((section) => {
+          const isMatch = section.id === `view-${viewName}`;
+          section.classList.toggle('is-active', isMatch);
+        });
+
+        // Update aria-current on navigation buttons
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          const isCurrent = btn.dataset.view === viewName;
+          if (isCurrent) {
+            btn.setAttribute('aria-current', 'page');
+          } else {
+            btn.removeAttribute('aria-current');
+          }
+        });
+
+        // Close mobile menu if open
+        const navList = document.getElementById('primary-navigation');
+        const menuToggle = document.getElementById('mobile-menu-toggle');
+        if (navList && menuToggle) {
+          navList.classList.remove('is-open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        }
+
+        // Scroll smoothly to top for clear page transition
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* ----------------------------------------------------------------------
+         6. RENDERING FUNCTIONS FOR EACH VIEW
+         ---------------------------------------------------------------------- */
+      function renderHomeSummary() {
+        const totalActions = getTotalActionsCount();
+        const userCount = state.userActions.length;
+        const joinedCount = state.joinedChallenges.length;
+
+        const homeTotalEl = document.getElementById('home-total-actions');
+        const homeUserNoteEl = document.getElementById('home-user-actions-note');
+        const homeJoinedBadgeEl = document.getElementById('home-joined-badge');
+
+        if (homeTotalEl) homeTotalEl.textContent = totalActions;
+        if (homeUserNoteEl) {
+          homeUserNoteEl.textContent = userCount === 0
+            ? 'Includes 336 sample baseline + 6 recent sample entries'
+            : `Includes 342 sample actions + ${userCount} logged by you`;
+        }
+        if (homeJoinedBadgeEl) {
+          homeJoinedBadgeEl.textContent = `${joinedCount} Joined by You`;
+        }
+
+        // Featured Challenge ("Reusable Week")
+        const reusableChallenge = CHALLENGES_DATA[0];
+        const isJoined = state.joinedChallenges.includes(reusableChallenge.id);
+        const participants = reusableChallenge.baseParticipants + (isJoined ? 1 : 0);
+        const checkIns = reusableChallenge.currentCheckIns + (isJoined ? 1 : 0);
+        const pct = Math.min(100, Math.round((checkIns / reusableChallenge.goalCheckIns) * 100));
+
+        const partEl = document.getElementById('featured-challenge-participants');
+        const progTextEl = document.getElementById('featured-challenge-progress-text');
+        const barWrapEl = document.getElementById('featured-challenge-bar-wrap');
+        const barEl = document.getElementById('featured-challenge-bar');
+        const joinBtn = document.getElementById('featured-join-btn');
+
+        if (partEl) partEl.textContent = `${participants} students participating`;
+        if (progTextEl) progTextEl.textContent = `${checkIns} / ${reusableChallenge.goalCheckIns} ${reusableChallenge.unitLabel} (${pct}%)`;
+        if (barWrapEl) barWrapEl.setAttribute('aria-valuenow', String(pct));
+        if (barEl) barEl.style.width = `${pct}%`;
+
+        if (joinBtn) {
+          joinBtn.textContent = isJoined ? 'Joined ✓' : 'Join challenge';
+          joinBtn.setAttribute('aria-pressed', isJoined ? 'true' : 'false');
+          joinBtn.className = isJoined ? 'btn btn-mint' : 'btn btn-primary';
+        }
+      }
+
+      function renderActivityFeed() {
+        const listEl = document.getElementById('activity-feed-list');
+        const emptyEl = document.getElementById('activity-empty-state');
+        const badgeEl = document.getElementById('activity-count-badge');
+        if (!listEl || !emptyEl) return;
+
+        const query = state.activitySearch.trim().toLowerCase();
+        const catFilter = state.activityCategoryFilter;
+
+        const filtered = getAllFeedActions().filter((item) => {
+          const matchesCat = catFilter === 'All' || item.category === catFilter;
+          const matchesQuery =
+            !query ||
+            item.action.toLowerCase().includes(query) ||
+            item.category.toLowerCase().includes(query) ||
+            (item.note && item.note.toLowerCase().includes(query));
+          return matchesCat && matchesQuery;
+        });
+
+        if (badgeEl) {
+          badgeEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'entry' : 'entries'} shown`;
+        }
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = '';
+          emptyEl.hidden = false;
+          return;
+        }
+
+        emptyEl.hidden = true;
+        listEl.innerHTML = filtered.map((item) => {
+          const catClass = getCategoryBadgeClass(item.category);
+          const iconSVG = getCategoryIconSVG(item.category);
+          const sourceBadge = item.isSample
+            ? `<span class="badge badge-demo">Sample entry</span>`
+            : `<span class="badge badge-user">Your log</span>`;
+          const noteHTML = item.note
+            ? `<p class="activity-note">“${escapeHTML(item.note)}”</p>`
+            : '';
+
+          return `
+            <article class="activity-item">
+              <div class="activity-header">
+                <span class="badge ${catClass}">${iconSVG} ${escapeHTML(item.category)}</span>
+                ${sourceBadge}
+              </div>
+              <h3 class="activity-title">${escapeHTML(item.action)}</h3>
+              ${noteHTML}
+              <div class="activity-meta">
+                <span>Logged for ${escapeHTML(formatDisplayDate(item.date))}</span>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderChallenges() {
+        const gridEl = document.getElementById('challenges-grid');
+        const emptyEl = document.getElementById('challenges-empty-state');
+        if (!gridEl || !emptyEl) return;
+
+        const query = state.challengeSearch.trim().toLowerCase();
+        const catFilter = state.challengeCategoryFilter;
+
+        const filtered = CHALLENGES_DATA.filter((ch) => {
+          const matchesCat = catFilter === 'All' || ch.category === catFilter;
+          const matchesQuery =
+            !query ||
+            ch.title.toLowerCase().includes(query) ||
+            ch.description.toLowerCase().includes(query) ||
+            ch.category.toLowerCase().includes(query);
+          return matchesCat && matchesQuery;
+        });
+
+        if (filtered.length === 0) {
+          gridEl.innerHTML = '';
+          emptyEl.hidden = false;
+          return;
+        }
+
+        emptyEl.hidden = true;
+        gridEl.innerHTML = filtered.map((ch) => {
+          const isJoined = state.joinedChallenges.includes(ch.id);
+          const participants = ch.baseParticipants + (isJoined ? 1 : 0);
+          const checkIns = ch.currentCheckIns + (isJoined ? 1 : 0);
+          const pct = Math.min(100, Math.round((checkIns / ch.goalCheckIns) * 100));
+          const catClass = getCategoryBadgeClass(ch.category);
+          const iconSVG = getCategoryIconSVG(ch.category);
+
+          return `
+            <article class="card challenge-card">
+              <div>
+                <div class="challenge-meta-row">
+                  <span class="badge ${catClass}">${iconSVG} ${escapeHTML(ch.category)}</span>
+                  <span class="challenge-duration">${escapeHTML(ch.duration)}</span>
+                </div>
+                <h2 style="font-size: 1.28rem; margin-bottom: 8px;">${escapeHTML(ch.title)}</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 18px;">${escapeHTML(ch.description)}</p>
+              </div>
+
+              <div>
+                <div class="challenge-stats-row">
+                  <span>${participants} participating</span>
+                  <span>${checkIns} / ${ch.goalCheckIns} ${escapeHTML(ch.unitLabel)}</span>
+                </div>
+                <div
+                  class="progress-track"
+                  role="progressbar"
+                  aria-label="${escapeHTML(ch.title)} progress"
+                  aria-valuenow="${pct}"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  style="margin-bottom: 16px;"
+                >
+                  <div class="progress-fill" style="width: ${pct}%;"></div>
+                </div>
+
+                <button
+                  type="button"
+                  class="btn btn-primary btn-join"
+                  data-challenge-id="${escapeHTML(ch.id)}"
+                  aria-pressed="${isJoined ? 'true' : 'false'}"
+                >
+                  ${isJoined ? 'Joined ✓' : 'Join challenge'}
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderImpactDashboard() {
+        const totals = getCategoryTotals();
+        const grandTotal = getTotalActionsCount();
+        const joinedCount = state.joinedChallenges.length;
+
+        const totalEl = document.getElementById('impact-total-actions');
+        const joinedEl = document.getElementById('impact-joined-challenges');
+        const fractionEl = document.getElementById('term-goal-fraction');
+        const percentEl = document.getElementById('term-goal-percent');
+        const barWrapEl = document.getElementById('term-goal-bar-wrap');
+        const barEl = document.getElementById('term-goal-bar');
+        const encourageEl = document.getElementById('term-goal-encouragement');
+
+        if (totalEl) totalEl.textContent = grandTotal;
+        if (joinedEl) joinedEl.textContent = `${joinedCount} / ${CHALLENGES_DATA.length}`;
+
+        const pct = Math.min(100, Math.round((grandTotal / TERM_GOAL) * 100));
+        if (fractionEl) fractionEl.textContent = `${grandTotal} / ${TERM_GOAL} actions`;
+        if (percentEl) percentEl.textContent = `${pct}% toward our shared term goal`;
+        if (barWrapEl) barWrapEl.setAttribute('aria-valuenow', String(pct));
+        if (barEl) barEl.style.width = `${pct}%`;
+
+        if (encourageEl) {
+          if (grandTotal >= TERM_GOAL) {
+            encourageEl.textContent = 'Amazing work, campus! We reached our 500-action term goal together.';
+          } else {
+            const remaining = TERM_GOAL - grandTotal;
+            encourageEl.textContent = `Only ${remaining} more logged ${remaining === 1 ? 'action' : 'actions'} to reach our 500-action goal this term!`;
+          }
+        }
+
+        // Category Breakdown Chart
+        const chartEl = document.getElementById('category-breakdown-chart');
+        if (chartEl) {
+          const categoryMeta = [
+            { name: 'Reusable Items', fillClass: 'fill-reusable' },
+            { name: 'Transport', fillClass: 'fill-transport' },
+            { name: 'Energy', fillClass: 'fill-energy' },
+            { name: 'Waste', fillClass: 'fill-waste' }
+          ];
+
+          chartEl.innerHTML = categoryMeta.map((cat) => {
+            const count = totals[cat.name] || 0;
+            const share = grandTotal > 0 ? Math.round((count / grandTotal) * 100) : 0;
+            return `
+              <div class="chart-row">
+                <div class="chart-label-row">
+                  <span>${escapeHTML(cat.name)}</span>
+                  <span style="color: var(--text-secondary);">${count} actions (${share}%)</span>
+                </div>
+                <div class="chart-bar-bg" aria-hidden="true">
+                  <div class="chart-bar-fill ${cat.fillClass}" style="width: ${share}%;"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        // Illustrative Estimates
+        const estReusableEl = document.getElementById('est-reusable-count');
+        const estTransportEl = document.getElementById('est-transport-count');
+        if (estReusableEl) estReusableEl.textContent = totals['Reusable Items'];
+        if (estTransportEl) estTransportEl.textContent = totals['Transport'];
+      }
+
+      function renderAll() {
+        renderHomeSummary();
+        renderActivityFeed();
+        renderChallenges();
+        renderImpactDashboard();
+      }
+
+      /* ----------------------------------------------------------------------
+         7. INTERACTIVE HANDLERS (Form, Challenges, Filters, Reset)
+         ---------------------------------------------------------------------- */
+      function populateActionDropdown(category) {
+        const actionSelect = document.getElementById('action-choice');
+        if (!actionSelect) return;
+
+        const choices = ACTION_OPTIONS[category] || [];
+        if (choices.length === 0) {
+          actionSelect.innerHTML = '<option value="">-- Choose a category first --</option>';
+          return;
+        }
+
+        actionSelect.innerHTML = [
+          '<option value="">-- Select an action --</option>',
+          ...choices.map((act) => `<option value="${escapeHTML(act)}">${escapeHTML(act)}</option>`)
+        ].join('');
+      }
+
+      function setFieldError(inputEl, errorEl, hasError) {
+        if (!inputEl || !errorEl) return;
+        if (hasError) {
+          inputEl.setAttribute('aria-invalid', 'true');
+          errorEl.classList.add('is-visible');
+        } else {
+          inputEl.removeAttribute('aria-invalid');
+          errorEl.classList.remove('is-visible');
+        }
+      }
+
+      function setupFormHandlers() {
+        const form = document.getElementById('action-log-form');
+        const categorySelect = document.getElementById('action-category');
+        const actionSelect = document.getElementById('action-choice');
+        const dateInput = document.getElementById('action-date');
+        const noteInput = document.getElementById('action-note');
+
+        const categoryErr = document.getElementById('category-error');
+        const actionErr = document.getElementById('action-error');
+        const dateErr = document.getElementById('date-error');
+        const successBanner = document.getElementById('log-success-banner');
+        const successText = document.getElementById('log-success-text');
+
+        // Default date to today
+        if (dateInput) {
+          dateInput.value = getRelativeDateISO(0);
+        }
+
+        categorySelect.addEventListener('change', () => {
+          populateActionDropdown(categorySelect.value);
+          setFieldError(categorySelect, categoryErr, false);
+          setFieldError(actionSelect, actionErr, false);
+        });
+
+        actionSelect.addEventListener('change', () => {
+          if (actionSelect.value) {
+            setFieldError(actionSelect, actionErr, false);
+          }
+        });
+
+        dateInput.addEventListener('input', () => {
+          if (dateInput.value) {
+            setFieldError(dateInput, dateErr, false);
+          }
+        });
+
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+
+          const categoryVal = categorySelect.value.trim();
+          const actionVal = actionSelect.value.trim();
+          const dateVal = dateInput.value.trim();
+          const noteVal = noteInput.value.trim();
+
+          const isCategoryValid = Boolean(categoryVal && ACTION_OPTIONS[categoryVal]);
+          const isActionValid = Boolean(actionVal);
+          const isDateValid = Boolean(dateVal && !Number.isNaN(Date.parse(dateVal)));
+
+          setFieldError(categorySelect, categoryErr, !isCategoryValid);
+          setFieldError(actionSelect, actionErr, !isActionValid);
+          setFieldError(dateInput, dateErr, !isDateValid);
+
+          // Focus first invalid field for accessibility
+          if (!isCategoryValid) {
+            categorySelect.focus();
+            return;
+          }
+          if (!isActionValid) {
+            actionSelect.focus();
+            return;
+          }
+          if (!isDateValid) {
+            dateInput.focus();
+            return;
+          }
+
+          // Create and save new action entry
+          const newEntry = {
+            id: `user-${Date.now()}`,
+            category: categoryVal,
+            action: actionVal,
+            date: dateVal,
+            note: noteVal,
+            isSample: false
+          };
+
+          state.userActions.unshift(newEntry);
+          saveUserActions();
+
+          // Reset note and action choice while keeping today's date ready
+          noteInput.value = '';
+          actionSelect.value = '';
+
+          // Reset filter to All so user immediately sees their newly added entry
+          state.activityCategoryFilter = 'All';
+          state.activitySearch = '';
+          document.getElementById('activity-search').value = '';
+          document.querySelectorAll('#activity-category-filters .filter-pill').forEach((pill) => {
+            pill.setAttribute('aria-pressed', pill.dataset.filterCat === 'All' ? 'true' : 'false');
+          });
+
+          renderAll();
+
+          if (successBanner && successText) {
+            successText.textContent = `Logged "${actionVal}"! Thank you for building sustainable habits on campus.`;
+            successBanner.classList.add('is-visible');
+          }
+          showToast(`Logged: ${actionVal}`);
+        });
+      }
+
+      function toggleChallengeMembership(challengeId) {
+        const challenge = CHALLENGES_DATA.find((c) => c.id === challengeId);
+        if (!challenge) return;
+
+        const index = state.joinedChallenges.indexOf(challengeId);
+        if (index === -1) {
+          state.joinedChallenges.push(challengeId);
+          showToast(`Joined "${challenge.title}"! Welcome aboard.`);
+        } else {
+          state.joinedChallenges.splice(index, 1);
+          showToast(`Left "${challenge.title}". You can rejoin anytime.`);
+        }
+
+        saveJoinedChallenges();
+        renderAll();
+      }
+
+      function setupGlobalEventListeners() {
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('mobile-menu-toggle');
+        const navList = document.getElementById('primary-navigation');
+        if (menuToggle && navList) {
+          menuToggle.addEventListener('click', () => {
+            const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+            menuToggle.setAttribute('aria-expanded', String(!expanded));
+            navList.classList.toggle('is-open', !expanded);
+          });
+        }
+
+        // Top nav links & brand link
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          btn.addEventListener('click', () => switchView(btn.dataset.view));
+        });
+
+        document.querySelectorAll('[data-nav-target]').forEach((el) => {
+          el.addEventListener('click', (e) => {
+            e.preventDefault();
+            switchView(el.dataset.navTarget);
+          });
+        });
+
+        // In-page CTA jump buttons
+        document.querySelectorAll('[data-view-jump]').forEach((btn) => {
+          btn.addEventListener('click', () => switchView(btn.dataset.viewJump));
+        });
+
+        // Join challenge delegation (Challenges view + Home featured card)
+        document.body.addEventListener('click', (event) => {
+          const joinBtn = event.target.closest('[data-challenge-id]');
+          if (joinBtn) {
+            toggleChallengeMembership(joinBtn.dataset.challengeId);
+          }
+        });
+
+        // Activity Feed Filters
+        const activitySearchInput = document.getElementById('activity-search');
+        if (activitySearchInput) {
+          activitySearchInput.addEventListener('input', () => {
+            state.activitySearch = activitySearchInput.value;
+            renderActivityFeed();
+          });
+        }
+
+        document.querySelectorAll('#activity-category-filters .filter-pill').forEach((pill) => {
+          pill.addEventListener('click', () => {
+            state.activityCategoryFilter = pill.dataset.filterCat;
+            document.querySelectorAll('#activity-category-filters .filter-pill').forEach((p) => {
+              p.setAttribute('aria-pressed', p === pill ? 'true' : 'false');
+            });
+            renderActivityFeed();
+          });
+        });
+
+        const clearActivityBtn = document.getElementById('clear-activity-filters');
+        if (clearActivityBtn) {
+          clearActivityBtn.addEventListener('click', () => {
+            state.activitySearch = '';
+            state.activityCategoryFilter = 'All';
+            if (activitySearchInput) activitySearchInput.value = '';
+            document.querySelectorAll('#activity-category-filters .filter-pill').forEach((p) => {
+              p.setAttribute('aria-pressed', p.dataset.filterCat === 'All' ? 'true' : 'false');
+            });
+            renderActivityFeed();
+          });
+        }
+
+        // Challenge Filters
+        const challengeSearchInput = document.getElementById('challenge-search');
+        if (challengeSearchInput) {
+          challengeSearchInput.addEventListener('input', () => {
+            state.challengeSearch = challengeSearchInput.value;
+            renderChallenges();
+          });
+        }
+
+        document.querySelectorAll('#challenge-category-filters .filter-pill').forEach((pill) => {
+          pill.addEventListener('click', () => {
+            state.challengeCategoryFilter = pill.dataset.challengeCat;
+            document.querySelectorAll('#challenge-category-filters .filter-pill').forEach((p) => {
+              p.setAttribute('aria-pressed', p === pill ? 'true' : 'false');
+            });
+            renderChallenges();
+          });
+        });
+
+        const clearChallengeBtn = document.getElementById('clear-challenge-filters');
+        if (clearChallengeBtn) {
+          clearChallengeBtn.addEventListener('click', () => {
+            state.challengeSearch = '';
+            state.challengeCategoryFilter = 'All';
+            if (challengeSearchInput) challengeSearchInput.value = '';
+            document.querySelectorAll('#challenge-category-filters .filter-pill').forEach((p) => {
+              p.setAttribute('aria-pressed', p.dataset.challengeCat === 'All' ? 'true' : 'false');
+            });
+            renderChallenges();
+          });
+        }
+
+        // Reset Demo Data button in footer (for classroom presentations)
+        const resetDemoBtn = document.getElementById('reset-demo-btn');
+        if (resetDemoBtn) {
+          resetDemoBtn.addEventListener('click', () => {
+            state.userActions = [];
+            state.joinedChallenges = [];
+            try {
+              localStorage.removeItem(STORAGE_KEYS.USER_ACTIONS);
+              localStorage.removeItem(STORAGE_KEYS.JOINED_CHALLENGES);
+            } catch (err) {
+              // Ignore storage access errors
+            }
+            const successBanner = document.getElementById('log-success-banner');
+            if (successBanner) successBanner.classList.remove('is-visible');
+            renderAll();
+            showToast('Demo data restored to initial sample state.');
+          });
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         8. INITIALIZE APPLICATION
+         ---------------------------------------------------------------------- */
+      document.addEventListener('DOMContentLoaded', () => {
+        loadPersistedState();
+        setupFormHandlers();
+        setupGlobalEventListeners();
+        renderAll();
+      });
+    })();
+  </script>
+</body>
+</html>
